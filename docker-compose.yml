@@ -1,31 +1,15 @@
-version: '2'
+name: iavest-trade
 services:
   web:
     build: ./
     ports:
-      - "3000:3000"
+      - "3001:3001"
     environment:
       - FLASK_APP=app.py
       - FLASK_DEBUG=1
       - FLASK_ENV=stg
-      - 'RUN=flask run --host=0.0.0.0 --port=3000'
-    command: flask run --host=0.0.0.0 --port=3000
+      - 'RUN=flask run --host=0.0.0.0 --port=3001'
+    command: flask run --host=0.0.0.0 --port=3001
     volumes:
       - /www/fotos:/www/fotos
-      - ../iavest-backend:/iavest-backend
-  db:
-    image: mysql:5.7
-    restart: always
-    environment:
-      MYSQL_DATABASE: 'db'
-      MYSQL_USER: 'user'
-      MYSQL_PASSWORD: 'password'
-      MYSQL_ROOT_PASSWORD: 'password'
-    ports:
-      - '3307:3307'
-    expose:
-      - '3306'
-    volumes:
-      - my-db:/var/lib/mysql
-volumes:
-  my-db:
+      - ../iavest-trade:/iavest-trade
